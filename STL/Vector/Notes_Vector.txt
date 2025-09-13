@@ -1,0 +1,86 @@
+push_back() --> STL_Vector1
+emplace_back() --> STL_Vector1
+capacity() --> STL_Vector2
+size() --> STL_Vector2 
+iterators --> STL_Vector3 and STL_Vector4
+erase(start, end) --> STL_Vector5
+reverse_iterator --> STL_Vector6
+insert() --> STL_Vector7 and STL_Vector9
+pop_back() --> STL_Vector8
+swap() --> STL_Vector8
+clear() --> STL_Vector8 
+empty() --> STL_Vector8
+find()  --> STL_Vector10 and STL_Vector3
+
+In C++, the insert() function of std::vector has different time complexities depending on where and how many elements 
+you insert:
+
+✅ Time Complexity of insert() in std::vector
+1. Inserting at the end (i.e., vec.insert(vec.end(), value))
+   Time Complexity:
+    * Amortized O(1) if no reallocation is needed
+    * O(n) in the worst case if the vector needs to resize
+
+2. Inserting at a specific position (not the end)
+   Time Complexity:
+    * O(n) — because all elements after the insertion point need to be shifted right by one position
+
+3. Inserting a range of elements
+   Time Complexity:
+    * O(n + m) where
+    * n is the number of elements shifted
+    * m is the number of elements inserted    
+
+| Scenario                      | Time Complexity |
+| ----------------------------- | --------------- |
+| Insert at end (no resize)     | Amortized O(1)  |
+| Insert at end (resize needed) | O(n)            |
+| Insert in middle or front     | O(n)            |
+| Insert range of `m` elements  | O(n + m)        |
+
+Imp_Notes: The insert() function is generally more costly in a vector than in a list due to the underlying data 
+           structure and memory layout.
+
+          🧠 Difference Between vector and list (C++ STL):
+
+          | Feature              | `std::vector`                 | `std::list`                   |
+          | -------------------- | ----------------------------- | ----------------------------- |
+          | Underlying structure | **Contiguous array**          | **Doubly linked list**        |
+          | Insert complexity    | **O(n)** in general           | **O(1)** if position is known |
+          | Memory layout        | Single block (cache-friendly) | Nodes allocated individually  |
+
+          🔍 Why is insert() costly in vector?
+           1. Shifting elements
+              * When you insert into the middle or front of a vector, all elements after the position need to be 
+                shifted one place to the right.
+
+           2. Reallocation
+              * If the internal array is full, inserting even at the end requires allocating a new larger array and 
+                copying all elements.
+              * This is expensive and takes O(n) time.   
+
+           ✅ Why insert() is cheaper in list?
+               * A std::list is a doubly linked list.
+               * Each node has pointers to the next and previous node.
+               * Insertion only involves changing a few pointers, which is O(1) time if the position is known.
+               * No shifting or reallocating required.   
+
+           🚀 Summary:
+
+           | Operation           | `vector`            | `list`                   |
+           | ------------------- | ------------------- | ------------------------ |
+           | Insert at end       | Amortized O(1)      | O(1)                     |
+           | Insert in middle    | O(n) (due to shift) | O(1) (if iterator known) |
+           | Insert at beginning | O(n)                | O(1)                     |
+
+           🛠️ When to Use What?
+              * Use vector when:
+                -> You need fast random access (v[i])
+                -> You mainly push_back()
+                -> You want cache-friendly performance
+
+              * Use list when:
+                -> You need frequent insertions/deletions in the middle/front
+                -> You don’t need random access
+    
+ 

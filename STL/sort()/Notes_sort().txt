@@ -1,0 +1,25 @@
+The sort() function in C++ is part of the STL (Standard Template Library) and is used to sort elements in ascending or 
+custom order.
+
+✅ Syntax:
+sort(start_iterator, end_iterator); // Ascending order by default
+
+start is included but end is not like [start, end)
+
+🔃 Sort in Descending Order:
+    Use greater<int>():
+    Syntax:   sort(v.begin(), v.end(), greater<int>());
+
+    greater<int>() is an in-built comparator
+
+🧠 Behind the scenes:
+   * sort() uses IntroSort (hybrid of QuickSort, HeapSort, and InsertionSort)
+   * Time complexity:
+     -> Average & Best Case: O(n log n)
+     -> Worst Case: O(n log n)    
+
+⚠️ Notes:
+    * Only works with containers that use random access iterators (like vector, array, not list or map).
+    * For list, use list.sort() instead.
+
+

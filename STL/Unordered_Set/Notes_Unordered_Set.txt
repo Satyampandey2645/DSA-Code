@@ -1,0 +1,28 @@
+An unordered_set is a container in C++ STL that stores unique elements, but does not keep them in any specific order. 
+Unlike set (which uses a tree), unordered_set uses a hash table internally.
+
+✅ Key Features:
+
+| Feature                        | `unordered_set`               |
+| ------------------------------ | ----------------------------- |
+| Stores unique items?           | ✅ Yes                        |
+| Allows duplicates?             | ❌ No                         |
+| Maintains order?               | ❌ No (elements are unordered)|
+| Average Insertion/Search/Erase | O(1) (on average)             |
+| Underlying Structure           | Hash Table                    |
+
+⚖️ set vs unordered_set
+
+| Feature           | `set` (ordered) | `unordered_set` |
+| ----------------- | --------------- | --------------- |
+| Order maintained? | ✅ Yes          | ❌ No          |
+| Duplicate values? | ❌ No           | ❌ No          |
+| Speed (avg case)  | O(log n)        | O(1)            |
+| Underlying DS     | BST (Red-Black) | Hash Table      |
+
+⚠️ Notes:
+    * unordered_set is faster than set for most use-cases when ordering isn't needed.
+    * However, in the worst case, due to hash collisions, time complexity can degrade to O(n).
+    * You cannot use custom objects in unordered_set directly unless you provide a custom hash function.
+
+

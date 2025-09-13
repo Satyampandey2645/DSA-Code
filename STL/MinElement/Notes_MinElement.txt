@@ -1,0 +1,19 @@
+min_element() is an STL function that returns an iterator to the smallest element in a given range.
+
+✅ Syntax:
+    auto it = min_element(start_iterator, end_iterator);
+
+
+📌 Summary Table:
+
+| Feature             | Description                    |
+| ------------------- | ------------------------------ |
+| Returns             | Iterator to smallest element   |
+| Time Complexity     | O(n)                           |
+| Works With          | Arrays, vectors, strings, etc. |
+| Supports Comparator | ✅ Yes                          |
+
+
+🔁 Also See:
+   * max_element() → Largest element
+   * minmax_element() → Returns both min and max at once

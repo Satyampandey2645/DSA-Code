@@ -1,0 +1,18 @@
+__builtin_popcount() is a GCC/Clang built-in function used to count the number of set bits (1s) in the binary 
+representation of an integer.
+
+
+📦 Variants (for different data types):
+
+| Function                  | Works on                |
+| ------------------------- | ----------------------- |
+| `__builtin_popcount(n)`   | `unsigned int` (32-bit) |
+| `__builtin_popcountl(n)`  | `unsigned long`         |
+| `__builtin_popcountll(n)` | `unsigned long long`    |
+
+
+🧪 Practical Use Cases:
+   * Hamming weight (number of 1s)
+   * Subset counting
+   * Bitmask operations
+   * Competitive programming

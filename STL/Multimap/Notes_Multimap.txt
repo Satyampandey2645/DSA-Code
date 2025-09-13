@@ -1,0 +1,35 @@
+A multimap is a C++ STL container that stores key-value pairs, just like map, but allows duplicate keys. All elements 
+are automatically sorted by key (just like map).
+
+✅ Key Features of multimap:
+
+| Feature                | `multimap`                    |
+| ---------------------- | ----------------------------- |
+| Stores key-value?      | ✅ Yes                        |
+| Allows duplicate keys? | ✅ Yes                        |
+| Sorted by key?         | ✅ Yes (ascending by default) |
+| Underlying structure   | Red-Black Tree (BST)          |
+| Time complexity        | O(log n) for insert/find      |
+
+
+🧠 Summary Table:
+
+| Container       | Key Unique?  | Allows Duplicate Keys?   | Ordered?  | Use-case Example                |
+| --------------- | ------------ | ------------------------ | --------- | ------------------------------- |
+| `map`           | ✅ Yes       | ❌ No                   | ✅ Yes    | Student roll-to-marks map       |
+| `unordered_map` | ✅ Yes       | ❌ No                   | ❌ No     | Fast lookup, no order needed    |
+| `multimap`      | ❌ No        | ✅ Yes                  | ✅ Yes    | Student roll → multiple courses |
+
+
+🧠 Key Takeaway:
+
+| Operation  | `map`  | `multimap`   |
+| ---------- | ------ | ------------ |
+| `m[key]`   | ✅ Yes | ❌ No       |
+| `insert`   | ✅ Yes | ✅ Yes      |
+| Duplicates | ❌ No  | ✅ Yes      |
+
+
+Imp:  ❌ mmp[4] = "Litchi"; is NOT allowed in multimap
+      Unlike map, you cannot use the subscript operator [] with a multimap in C++.
+

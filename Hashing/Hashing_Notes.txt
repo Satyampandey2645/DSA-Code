@@ -1,0 +1,35 @@
+IMP_NOTES: 10^8 operations takes 1 second
+           => 1 operations = 1/10^8 second
+           => 10^10 operations = 100 second
+
+🔑 Hashing -> prestoring/fetching means prestore something and fetch when required
+
+   Hashing is a technique used to uniquely identify and store data in a way that allows very fast access 
+   (on average O(1) time complexity) to data.
+
+   It uses a hash function to convert a large key (like a string or number) into a small, fixed-size integer 
+   value called the hash code (or hash value), which is then used as an index in a data structure called a hash table.
+
+
+Point to remember:
+We may encounter a problem where the maximum array element may be very large like 10^9. In that case, theoretically, 
+we should declare an array of size 10^9+1. But we cannot do so. The maximum size of an array can be the following:
+
+| Array Declaration        | Maximum Size(Integer type)        | Maximum Size(Boolean type)     |
+| ------------------------ | --------------------------------- | ------------------------------ |
+| Inside main function     | 10^6                              | 10^7                           |
+| Globally                 | 10^7                              | 10^8                           |
+
+Note: So, with this method, we can solve the problems where the array is within a specific size. We are going to 
+      discuss later in the article, how we can overcome this limitation of the specific size.
+
+For Number Hashing we use arrays and for string Hashing we use
+
+
+In map for storing and fetching the elements, Insertion, Deletion, and Search all take O(log N) time in all cases.    
+In unordered_map for storing and fetching the elements, Insertion, Deletion, and Search all take O(1) time for 
+avg and best cases and in worst case it takes O(N).
+
+Note: If using unordered_map and output will come TLE then switch to map because it may be facing worst case scenerio but
+always try unordered_map first because worst case of unordered_map rarely happens. 
+Worst case happens because of internal collision.

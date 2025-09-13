@@ -1,0 +1,13 @@
+An unordered_map is a hash table-based container in C++ STL that stores key-value pairs, but unlike map, it does not 
+maintain any order of keys.
+
+✅ Key Features:
+
+| Feature                 | `unordered_map`             |
+| ----------------------- | --------------------------- |
+| Stores key-value pairs  | ✅ Yes                      |
+| Key order               | ❌ No (unordered)           |
+| Duplicate keys allowed? | ❌ No (keys must be unique) |
+| Access time (avg case)  | ✅ O(1)                     |
+| Underlying structure    | Hash Table                  |
+| Header                  | `#include <unordered_map>`  |

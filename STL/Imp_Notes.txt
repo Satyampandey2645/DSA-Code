@@ -1,0 +1,53 @@
+Container:
+  * A container is a data structure that stores elements (like vector, list, deque, set, etc.).
+
+Container Adaptor:
+  * A container adaptor is a wrapper built on top of existing containers to provide a specific interface or behavior.
+  * A container adaptor is a special type of class in the C++ Standard Template Library (STL) that modifies the interface 
+    of an existing container to provide restricted or specialized behavior, like a stack, queue, or priority queue.
+
+🔄 Difference Between Container and Container Adaptor
+
+| Feature            | Container                        | Container Adaptor                                     |
+| ------------------ | -------------------------------- | ----------------------------------------------------- |
+| Definition         | Stores and manages elements      | Wraps a container to provide a specific interface     |
+| Examples           | `vector`, `list`, `deque`, `set` | `stack`, `queue`, `priority_queue`                    |
+| Custom behavior    | No restrictions                  | Restricts access (e.g., only `push()`, `pop()`, etc.) |
+| Provides iterators | ✅ Yes                           | ❌ No (usually)                                      |
+
+📦 C++ Container Adaptors
+
+| Container Adaptor     | Default Underlying Container | Access Type               |
+| --------------------- | ---------------------------- | ------------------------- |
+| `std::stack`          | `std::deque`                 | LIFO (Last In First Out)  |
+| `std::queue`          | `std::deque`                 | FIFO (First In First Out) |
+| `std::priority_queue` | `std::vector` (as a heap)    | Max-Heap by default       |
+
+🧠 Why Use Container Adaptors?
+   They simplify use cases where you need only a specific behavior:
+    * stack: Push/pop from only one end
+    * queue: Push from back, pop from front
+    * priority_queue: Always access highest-priority element
+
+
+🆚 map vs unordered_map vs multimap vs unordered_multimap
+
+| Feature         | `map`    | `unordered_map` | `multimap` | `unordered_multimap` |
+| --------------- | -------- | --------------- | ---------- | -------------------- |
+| Ordered keys?   | ✅ Yes   | ❌ No          | ✅ Yes     | ❌ No               |
+| Duplicate keys? | ❌ No    | ❌ No          | ✅ Yes     | ✅ Yes              |
+| Access time     | O(log n) | O(1) avg        | O(log n)   | O(1) avg             |
+| Structure       | BST      | Hash Table      | BST        | Hash Table           |
+
+
+🧠 Notes:
+    * unordered_map is faster than map for most lookup-heavy tasks.
+    * But since it's a hash table, if many hash collisions occur, time complexity can degrade to O(n) in the worst case.
+    * Works best when key types have good default hash functions (e.g., int, string).
+    
+In map for storing and fetching the elements, Insertion, Deletion, and Search all take O(log N) time in all cases.    
+In unordered_map for storing and fetching the elements, Insertion, Deletion, and Search all take O(1) time for 
+avg and best cases and in worst case it takes O(N).
+
+    
+

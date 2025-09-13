@@ -1,0 +1,1 @@
+// Delete the node at a given position in a linked list and return a reference to the head node

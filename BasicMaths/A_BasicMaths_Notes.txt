@@ -1,0 +1,33 @@
+🔢 Extraction of digits:
+       7789 % 10 = 9 then 7799/10 = 778.9 and then take integer part of this quotient and repeat same thing we extract 
+       all digits.
+
+🔢 Digit Extraction Logic (Using Modulus and Division)
+   * For any positive integer:
+   * % 10 gives the last digit.
+   * / 10 (integer division) removes the last digit.
+   * Repeat until the number becomes 0.       
+
+🧮 Example with 7789:
+
+| Step | Operation   | Result | Explanation       |
+| ---- | ----------- | ------ | ----------------- |
+| 1    | `7789 % 10` | 9      | Last digit is 9   |
+|      | `7789 / 10` | 778    | Remove last digit |
+| 2    | `778 % 10`  | 8      | Last digit is 8   |
+|      | `778 / 10`  | 77     | Remove last digit |
+| 3    | `77 % 10`   | 7      | Last digit is 7   |
+|      | `77 / 10`   | 7      | Remove last digit |
+| 4    | `7 % 10`    | 7      | Last digit is 7   |
+|      | `7 / 10`    | 0      | Done              |
+
+Extracted Digits (in reverse order):
+9 8 7 7
+
+The other way to count number of digits in a number: (Log10(N)+1) and take integer part of this calculation
+Example: Log10(7789)+1
+           = 3.89 + 1
+           = (int)4.89
+           = 4
+
+           

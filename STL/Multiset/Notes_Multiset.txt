@@ -1,0 +1,31 @@
+A multiset is a C++ STL container similar to set, but it allows duplicate values and stores elements in sorted 
+order (by default, ascending).
+
+
+✅ Key Properties:
+
+| Feature                   | `multiset`                         | 
+| ------------------------- | ---------------------------------- |
+| Allows duplicates         | ✅ Yes                             |
+| Ordered?                  | ✅ Yes (sorted automatically)      |
+| Underlying data structure | Balanced BST (like Red-Black Tree) |
+| Search time               | O(log n)                           |
+| Insertion time            | O(log n)                           |
+
+
+ms.erase(ms.find(1));
+  * This line finds the iterator to the first occurrence of the value 1 in the multiset ms.
+  * Then it erases only that specific occurrence.
+  * ✅ Only one instance of 1 will be removed — the rest of the 1s will remain untouched.
+
+🔍 Why?
+  * multiset allows duplicate values.
+  * ms.find(1) returns an iterator to the first occurrence (i.e., the first 1 from left).
+  * ms.erase(iterator) removes the element at that specific iterator position.  
+
+Imp: If you want to erase two occurrences starting from the first 1, do:
+     Code:
+        auto start = ms.find(1);
+        auto end = next(start, 2);  // Moves iterator 2 steps forward
+        ms.erase(start, end);       // Erases two elements
+          🔹 Make sure that start is valid, and that there are at least 2 elements from start to avoid undefined behavior

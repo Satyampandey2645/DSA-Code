@@ -1,0 +1,20 @@
+In C++, std::list is a container provided by the Standard Template Library (STL). It is an implementation of a
+doubly linked list, which means:
+* Each element (node) in the list contains:
+  -> The data
+  -> A pointer to the next element
+  -> A pointer to the previous element
+
+
+
+| Operation             | Code Example          |
+| --------------------- | --------------------- |
+| Add to end            | list.push_back(10);   |
+| Add to beginning      | list.push_front(5);   |
+| Remove from end       | list.pop_back();      |
+| Remove from beginning | list.pop_front();     |
+| Sort elements         | list.sort();          |
+| Reverse list          | list.reverse();       |
+| Size of list          | list.size();          |
+| Clear list            | list.clear();         |
+| Remove specific value | list.remove(20);      |

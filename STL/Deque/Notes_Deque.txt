@@ -1,0 +1,23 @@
+A deque (pronounced deck) is a container in C++ STL that allows insertion and deletion from both front and 
+back — unlike vector, which allows efficient operations only at the back.
+
+🔧 When to use deque?
+    Use deque when:
+      * You need fast insertion/deletion at both ends.
+      * You don’t need contiguous memory (unlike vector).
+      * You want something more flexible than a vector but not as slow as list.
+
+🧠 Key Functions of deque:
+
+| Function            | Description             |
+| ------------------- | ----------------------- |
+| `push_back(x)`      | Insert at the end       |
+| `push_front(x)`     | Insert at the front     |
+| `pop_back()`        | Remove from the end     |
+| `pop_front()`       | Remove from the front   |
+| `front()`           | Access first element    |
+| `back()`            | Access last element     |
+| `size()`            | Get number of elements  |
+| `empty()`           | Check if deque is empty |
+| `clear()`           | Remove all elements     |
+| `begin()` / `end()` | Iterators               |

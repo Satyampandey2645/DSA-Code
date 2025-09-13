@@ -1,0 +1,21 @@
+next_permutation() is a C++ STL function that rearranges elements into the next lexicographically greater permutation.
+
+✅ Syntax:
+    next_permutation(start_iterator, end_iterator);
+
+    It modifies the range in-place to the next permutation.
+    Returns true if the next permutation exists, otherwise false.
+
+
+✅ Key Points:
+| Behavior                | Description                                 |
+| ----------------------- | ------------------------------------------- |
+| Lexicographic Order     | Like dictionary order (1 2 3 < 1 3 2 < ...) |
+| Modifies the container  | Yes, in-place                               |
+| Returns `false` when... | It reaches the **last** permutation         |
+| Works with              | `vector`, `string`, `array`, etc.           |
+
+
+🧠 Reverse: prev_permutation()
+    prev_permutation(v.begin(), v.end());
+

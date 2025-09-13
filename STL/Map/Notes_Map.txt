@@ -1,0 +1,42 @@
+A map in C++ STL is a container that stores key-value pairs in sorted order by key, and ensures that keys are unique.
+
+✅ Key Features:
+
+| Feature                | `map`                          |
+| ---------------------- | ------------------------------ |
+| Stores key-value pairs | ✅ Yes                         |
+| Keys are unique        | ✅ Yes                         |
+| Ordered by keys        | ✅ Yes (ascending by default)  |
+| Underlying structure   | Balanced BST (Red-Black Tree)  |
+| Time complexity        | O(log n) for insert/find/erase |
+
+
+🆚 map vs unordered_map vs multimap
+
+| Feature              | `map`          | `unordered_map` | `multimap`                      |
+| -------------------- | -------------- | --------------- | --------------------------------|
+| Key order            | ✅ Sorted      | ❌ Unordered   | ✅ Sorted                       |
+| Duplicates allowed?  | ❌ No          | ❌ No          | ✅ Yes (duplicate keys allowed) |
+| Time complexity      | O(log n)       | O(1) avg case   | O(log n)                        |
+| Underlying structure | Red-Black Tree | Hash Table      | Red-Black Tree                  |
+
+
+🧠 Important Notes:
+    * m["key"] will insert a default value if the key doesn't exist.
+    * To avoid auto-insertion during checking, use m.find("key") instead.
+    * Keys must be comparable (i.e., support < operator by default).
+
+
+🧠 Simple Analogy:    
+
+| Code                     | What `it` holds         | Access using     |
+| ------------------------ | ----------------------- | ---------------- |
+| `auto it = mpp.begin();` | A pointer to the pair   | `->` or `(*it).` |
+| `for (auto it : mpp)`    | A full copy of the pair | `.`              |
+
+
+| Situation                        | Use  | Why                     |
+| -------------------------------- | ---- | ----------------------- |
+| Iterator (like a pointer)        | `->` | Pointer to pair         |
+| Range-based loop (actual object) | `.`  | Direct access to object |
+

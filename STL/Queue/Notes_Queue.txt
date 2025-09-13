@@ -1,0 +1,41 @@
+A Queue is a linear data structure that follows the FIFO principle:
+First In, First Out – the element inserted first is the one removed first.
+
+Imp_Notes: we cannot use iterators like q.begin() and q.end() with std::queue because std::queue is an adapter, 
+           not a container. It is built on top of other containers like std::deque or std::list but does not expose
+           iterators.
+
+🔁 Real-Life Example:
+   * A line of people at a ticket counter.
+   * The person who gets in the line first, gets the ticket first.
+
+✅ Key Operations in Queue:
+
+| Operation | Description                                     |
+| --------- | ----------------------------------------------- |
+| `push(x)` | Insert element `x` at the **back** of the queue |
+| `pop()`   | Remove the element from the **front**           |
+| `front()` | Get the **front** element                       |
+| `back()`  | Get the **last** element (back)                 |
+| `empty()` | Check if queue is empty                         |
+| `size()`  | Get number of elements in the queue             |
+
+🧠 Queue Characteristics:
+   * FIFO order.
+   * Insertion from one end (back), deletion from other end (front).
+   * Does not support random access (no indexing like q[0]).
+
+⏳ Time Complexities:
+
+| Operation | Time Complexity |
+| --------- | --------------- |
+| `push()`  | O(1)            |
+| `pop()`   | O(1)            |
+| `front()` | O(1)            |
+| `back()`  | O(1)            |
+
+🧰 Variants of Queue:
+   * deque – double-ended queue (insert/delete from both ends)
+   * priority_queue – elements sorted by priority
+   * queue<T> – standard FIFO queue
+

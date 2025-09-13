@@ -1,0 +1,65 @@
+🔁 Recursion:
+    Recursion is a programming technique where a function calls itself to solve smaller subproblems of the 
+    original problem.
+
+Example (recursive GCD):
+    int gcd(int a, int b) {
+       if (b == 0)
+           return a;
+       return gcd(b, a % b); // recursive call
+    }
+
+
+🌲 Recursion Tree: A recursion tree is a visual representation of how recursive calls are made.
+
+For example, for gcd(48, 18):
+    gcd(48, 18)
+      └── gcd(18, 48 % 18) = gcd(18, 12)
+           └── gcd(12, 6)
+                └── gcd(6, 0)
+
+    * Each call is a node in the recursion tree.
+    * When b == 0, it returns the value.
+    * This tree is linear in shape for Euclidean GCD.
+
+
+🧠 Stack and Stack Space in Recursion
+   When you call a function recursively:
+      * Each call is stored on the call stack.
+      * The call stack keeps track of:
+           * Local variables
+           * Return address
+           * Parameters of each call
+
+    For example, gcd(48, 18) uses:
+        Stack Top:
+        gcd(6, 0)
+        gcd(12, 6)
+        gcd(18, 12)
+        gcd(48, 18)
+        Stack Bottom
+
+        Each call waits for the next one to return before continuing.
+
+
+💥 Stack Overflow
+    Stack overflow happens when:
+       * Too many recursive calls are made.
+       * The stack runs out of memory (exceeds maximum depth).
+
+For example:    
+    void infiniteRecursion() {
+        infiniteRecursion(); // no base case!
+    }
+
+    This will crash the program with a stack overflow error because the function never returns and the call stack 
+    keeps growing infinitely.
+    In C++, typical stack size is limited (~1MB to 8MB), which means:
+        * You can go around 1000 to 10000 recursive calls before overflowing, depending on memory use per call.
+
+
+✅ Tips to Avoid Stack Overflow
+    1. Always define a base case in recursion.
+    2. For deep recursion (like large trees or DP), use tail recursion or convert to iteration.
+    3. Some languages optimize tail-recursion (C++ doesn't by default).        
+    
